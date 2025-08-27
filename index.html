@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>University Portal</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #f9fafb;
+        color: #333;
+      }
+      header {
+        background: #fff;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        padding: 15px 30px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      header h1 {
+        font-size: 1.2rem;
+        margin: 0;
+      }
+      nav button {
+        margin-left: 10px;
+        padding: 8px 15px;
+        border: none;
+        border-radius: 5px;
+        background: #e5f0fa;
+        cursor: pointer;
+      }
+      nav button.active {
+        background: #0ea5e9;
+        color: #fff;
+      }
+      main {
+        max-width: 1000px;
+        margin: 20px auto;
+        padding: 20px;
+      }
+      section {
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+      }
+      h2 {
+        margin-top: 0;
+        color: #0f172a;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 15px;
+      }
+      .card {
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 15px;
+        background: #fafafa;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+      }
+      th {
+        background: #f0f0f0;
+      }
+      input,
+      button {
+        padding: 8px;
+        margin-top: 5px;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+      }
+      .map {
+        width: 100%;
+        height: 250px;
+        border: none;
+        border-radius: 6px;
+      }
+      footer {
+        text-align: center;
+        font-size: 0.9rem;
+        color: #777;
+        margin: 20px 0;
+      }
+    </style>
+    <script>
+      function showTab(tab) {
+        document
+          .querySelectorAll("section")
+          .forEach((s) => (s.style.display = "none"));
+        document.getElementById(tab).style.display = "block";
+        document
+          .querySelectorAll("nav button")
+          .forEach((b) => b.classList.remove("active"));
+        document.getElementById("btn-" + tab).classList.add("active");
+      }
+      window.onload = function () {
+        showTab("home");
+      };
+    </script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Rivers State University — Portal</h1>
+        <small>Admissions • Programmes • Results • Contact</small>
+      </div>
+      <nav>
+        <button id="btn-home" onclick="showTab('home')">Home</button>
+        <button id="btn-admissions" onclick="showTab('admissions')">
+          Admissions
+        </button>
+        <button id="btn-programmes" onclick="showTab('programmes')">
+          Programmes
+        </button>
+        <button id="btn-results" onclick="showTab('results')">Results</button>
+        <button id="btn-contact" onclick="showTab('contact')">Contact</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home">
+        <h2>Welcome to Rivers State University</h2>
+        <p>
+          This portal provides information on admissions, programmes, student
+          results and visibility of the school.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <h3>Undergraduate</h3>
+            <p>Full-time degree programmes.</p>
+          </div>
+          <div class="card">
+            <h3>Postgraduate</h3>
+            <p>Masters and PhD programmes.</p>
+          </div>
+          <div class="card">
+            <h3>Part-time</h3>
+            <p>Continuing education programmes.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="admissions">
+        <h2>Admissions</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Regular Intake</h3>
+            <p><strong>Next Intake:</strong> September 2025</p>
+            <ul>
+              <li>5 credits including English & Math</li>
+              <li>UTME Cut-off met</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Part-time</h3>
+            <p><strong>Next Intake:</strong> January 2026</p>
+            <ul>
+              <li>2 years work experience</li>
+              <li>5 credits O'level</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Postgraduate</h3>
+            <p><strong>Next Intake:</strong> March 2026</p>
+            <ul>
+              <li>Bachelor's degree</li>
+              <li>2 referees</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="programmes">
+        <h2>Programmes</h2>
+        <table>
+          <tr>
+            <th>Code</th>
+            <th>Programme</th>
+            <th>Level</th>
+            <th>Duration</th>
+          </tr>
+          <tr>
+            <td>CS</td>
+            <td>Computer Science</td>
+            <td>Undergraduate</td>
+            <td>4 years</td>
+          </tr>
+          <tr>
+            <td>ENG</td>
+            <td>Mechanical Engineering</td>
+            <td>Undergraduate</td>
+            <td>5 years</td>
+          </tr>
+          <tr>
+            <td>MBA</td>
+            <td>Business Administration</td>
+            <td>Postgraduate</td>
+            <td>2 years</td>
+          </tr>
+          <tr>
+            <td>MPH</td>
+            <td>Public Health</td>
+            <td>Postgraduate</td>
+            <td>2 years</td>
+          </tr>
+        </table>
+      </section>
+
+      <section id="results">
+        <h2>Student Results</h2>
+        <form>
+          <label>Enter Student ID:</label><br />
+          <input type="text" placeholder="e.g. stu001" /><br />
+          <button type="button">Login (Mock)</button>
+        </form>
+        <p><small>This is a static UI only. No backend connected.</small></p>
+      </section>
+
+      <section id="contact">
+        <h2>Find Us</h2>
+        <div class="grid">
+          <div>
+            <h3>Contact</h3>
+            <p>Rivers State University<br />Port Harcourt, Nigeria</p>
+            <p>Phone: +234 123 4567<br />Email: admissions@rsu.edu.ng</p>
+            <h3>Origin & History</h3>
+            <p>
+              RSU was established to provide higher education and research in
+              the region.
+            </p>
+          </div>
+          <div>
+            <h3>Campus Map</h3>
+            <iframe
+              class="map"
+              src="https://maps.google.com/maps?q=port%20harcourt%20nigeria&z=14&output=embed"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2025 Rivers State University — UI Demo Only</p>
+    </footer>
+  </body>
+</html>
